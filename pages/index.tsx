@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import ParticleBackground from "../components/ParticleBackground";
 const Navigation = dynamic(() => import("../components/Navigation"));
 const Greetings = dynamic(() => import("../containers/Greetings"));
 const Skills = dynamic(() => import("../containers/Skills"));
@@ -15,6 +16,7 @@ import { GithubUserType } from "../types";
 export default function Home({ githubProfileData }: { githubProfileData: any }) {
   return (
     <div>
+      <ParticleBackground />
       <SEO />
       <Navigation />
       <Greetings />

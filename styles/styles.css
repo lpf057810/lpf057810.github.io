@@ -1,3 +1,215 @@
 body > div:first-child {
   overflow-x: hidden;
 }
+
+/* ============================================================
+   Dark Bioinformatics Portfolio Theme
+   ============================================================ */
+
+:root {
+  --bg-primary: #0a0a12;
+  --bg-secondary: #11111e;
+  --bg-card: rgba(20, 20, 35, 0.7);
+  --text-primary: #e0e0f0;
+  --text-secondary: #a0a0c0;
+  --accent-blue: #00d4ff;
+  --accent-purple: #7b2ff7;
+  --accent-gradient: linear-gradient(135deg, #00d4ff 0%, #7b2ff7 100%);
+  --glow-blue: rgba(0, 212, 255, 0.3);
+  --glow-purple: rgba(123, 47, 247, 0.3);
+}
+
+/* --- Base body dark theme --- */
+body {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* --- Particle canvas: fixed behind everything --- */
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* --- Make all content sit above the particle canvas --- */
+body > div:first-child {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Hero section gradient --- */
+.section-shaped .bg-gradient-info {
+  background: linear-gradient(135deg, #0a0a12 0%, #15152e 40%, #1a0a2e 70%, #0d0d1a 100%) !important;
+}
+
+/* The floating shapes in hero - make them subtle glowing orbs */
+.section-shaped .shape span {
+  background: radial-gradient(circle, var(--glow-purple) 0%, transparent 70%) !important;
+  opacity: 0.15;
+}
+
+/* --- SVG separator: match dark bg --- */
+.fill-white {
+  fill: var(--bg-primary) !important;
+}
+
+/* --- Headings with gradient text --- */
+h1, h2, h3 {
+  color: var(--text-primary) !important;
+}
+
+.display-3 {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+}
+
+/* --- Cards / sections with glassmorphism --- */
+.section {
+  background: transparent !important;
+}
+
+.icon-shape {
+  background: var(--bg-card) !important;
+  border: 1px solid rgba(0, 212, 255, 0.15) !important;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.icon-shape:hover {
+  border-color: var(--accent-blue) !important;
+  box-shadow: 0 0 20px var(--glow-blue) !important;
+  transform: translateY(-5px);
+}
+
+.icon-shape svg,
+.icon-shape span {
+  color: var(--accent-blue) !important;
+}
+
+/* --- Lead text --- */
+.lead {
+  color: var(--text-secondary) !important;
+}
+
+/* --- Navigation dark theme --- */
+.navbar {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(15px) !important;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.1) !important;
+}
+
+.navbar a,
+.navbar .navbar-brand {
+  color: var(--text-primary) !important;
+}
+
+.navbar a:hover {
+  color: var(--accent-blue) !important;
+}
+
+/* --- Progress bars (Proficiency section) --- */
+.progress {
+  background: var(--bg-secondary) !important;
+  border-radius: 10px !important;
+  height: 12px !important;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: var(--accent-gradient) !important;
+  box-shadow: 0 0 10px var(--glow-blue);
+}
+
+/* --- Buttons --- */
+.btn-white {
+  background: var(--accent-gradient) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 4px 20px var(--glow-purple) !important;
+  transition: all 0.3s ease;
+}
+
+.btn-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px var(--glow-blue) !important;
+}
+
+/* --- Education / Experience / Project cards --- */
+.container .card,
+.container .bg-default,
+.section .card {
+  background: var(--bg-card) !important;
+  border: 1px solid rgba(123, 47, 247, 0.15) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* --- Footer / GitHub profile card --- */
+.bg-gradient-info {
+  background: var(--bg-secondary) !important;
+}
+
+/* --- Social links --- */
+.social-links a {
+  color: var(--accent-blue) !important;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  text-shadow: 0 0 15px var(--glow-blue);
+  transform: scale(1.2);
+  display: inline-block;
+}
+
+/* --- Custom scrollbar --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-gradient);
+  border-radius: 10px;
+}
+
+/* --- Lottie container sizing --- */
+.display-lottie div {
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+/* --- Smooth scroll --- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- Text-white override for hero section (keep readable on dark) --- */
+.text-white {
+  color: var(--text-primary) !important;
+}
+
+/* --- Border tweaks --- */
+hr {
+  border-color: rgba(0, 212, 255, 0.1) !important;
+}
+
+/* --- Tooltip dark --- */
+.tooltip-inner {
+  background: var(--bg-secondary) !important;
+  color: var(--accent-blue) !important;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.tooltip.bs-tooltip-bottom .arrow::before {
+  border-bottom-color: rgba(0, 212, 255, 0.2) !important;
+}

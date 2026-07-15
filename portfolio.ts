@@ -12,77 +12,83 @@ import {
 } from "./types/sections";
 
 export const greetings: GreetingsType = {
-  name: "Hanzla Tauqeer",
-  title: "Hi all, I'm Hanzla",
+  name: "Bioinformatics Analyst",
+  title: "Hi all, I'm a Bioinformatics Analyst",
   description:
-    "I'm a passionate Full Stack web developer with experience developing Full Stack web applications with Python, Django, React.js, and Cloud Technologies. I am strongly interested in learning new technologies and implementing them in my projects. I'm a self-motivated and hardworking individual who is always ready to learn new things and work in a team.",
+    "I'm a bioinformatics analyst specializing in single-cell/spatial transcriptomics, Mendelian randomization, multi-omics integration, and clinical machine-learning modeling. I have delivered 13+ end-to-end analysis projects covering scRNA-seq (Seurat/Harmony), spatial transcriptomics (RCTD), causal inference (TwoSampleMR/coloc), TCGA survival analysis, network pharmacology, immune infiltration, and molecular docking. I also build reusable analysis frameworks with Snakemake to standardize and scale bioinformatics pipelines.",
   resumeLink: "#",
 };
 
 export const openSource = {
-  githubUserName: "1hanzla100",
+  githubUserName: "lpf057810",
 };
 
 export const contact = {};
 
 export const socialLinks: SocialLinksType = {
-  email: "mailto:hanzla.tauqeer123@gmail.com",
-  linkedin: "https://www.linkedin.com/in/1hanzla100/",
-  github: "https://github.com/1hanzla100",
-  instagram: "https://www.instagram.com/__hanzla100",
-  // facebook: 'https://www.facebook.com/1hanzla100',
-  // twitter: 'https://twitter.com/1hanzla100',
+  email: "mailto:lpf057810@gmail.com",
+  github: "https://github.com/lpf057810",
+  // linkedin: "https://www.linkedin.com/in/",
+  // twitter: "https://twitter.com/",
 };
 
 export const skillsSection: SkillsSectionType = {
   title: "What I do",
-  subTitle: "CRAZY FULL STACK DEVELOPER WHO WANTS TO EXPLORE EVERY TECH STACK",
+  subTitle: "BIOINFORMATICS ANALYST PASSIONATE ABOUT MULTI-OMICS DATA & CLINICAL INSIGHTS",
   data: [
     {
-      title: "Full Stack Development",
-      lottieAnimationFile: "/lottie/skills/fullstack.json", // Path of Lottie Animation JSON File
+      title: "Single-Cell & Spatial Transcriptomics",
+      lottieAnimationFile: "/lottie/skills/fullstack.json",
       skills: [
-        emoji("⚡ Building responsive Single-Page-Apps (SPA) & PWA in React.js"),
-        emoji("⚡ Building responsive static websites using Next.js"),
-        emoji("⚡ Building RESTful APIs in Django & Django REST Framework"),
+        emoji("⚡ Seurat v5 pipeline: QC → normalization → Harmony integration → clustering → annotation"),
+        emoji("⚡ Cell type annotation with CellMarker + SingleR"),
+        emoji("⚡ Spatial transcriptomics: Space Ranger output parsing + RCTD deconvolution"),
+        emoji("⚡ Custom UMAP/tSNE visualization with scCustomize"),
       ],
       softwareSkills: [
-        {
-          skillName: "Python",
-          iconifyTag: "logos:python",
-        },
-        {
-          skillName: "Django",
-          iconifyTag: "vscode-icons:file-type-django",
-        },
-        {
-          skillName: "JavaScript",
-          iconifyTag: "logos:javascript",
-        },
-        {
-          skillName: "Reactjs",
-          iconifyTag: "vscode-icons:file-type-reactjs",
-        },
-        {
-          skillName: "Nextjs",
-          iconifyTag: "vscode-icons:file-type-light-next",
-        },
-        {
-          skillName: "AWS",
-          iconifyTag: "logos:aws",
-        },
-        {
-          skillName: "Heroku",
-          iconifyTag: "logos:heroku-icon",
-        },
-        {
-          skillName: "Github",
-          iconifyTag: "akar-icons:github-fill",
-        },
-        {
-          skillName: "Docker",
-          iconifyTag: "logos:docker-icon",
-        },
+        { skillName: "R", iconifyTag: "logos:r" },
+        { skillName: "Seurat", iconifyTag: "vscode-icons:file-type-r" },
+        { skillName: "Python", iconifyTag: "logos:python" },
+        { skillName: "Scanpy", iconifyTag: "logos:python" },
+        { skillName: "Linux", iconifyTag: "logos:linux-tux" },
+        { skillName: "Docker", iconifyTag: "logos:docker-icon" },
+        { skillName: "Git", iconifyTag: "akar-icons:github-fill" },
+      ],
+    },
+    {
+      title: "Statistical Genomics & Causal Inference",
+      lottieAnimationFile: "/lottie/skills/cloudinfra.json",
+      skills: [
+        emoji("⚡ Mendelian Randomization: eQTL / pQTL / mQTL three-omics MR with TwoSampleMR"),
+        emoji("⚡ Colocalization analysis (coloc) + comprehensive sensitivity tests"),
+        emoji("⚡ DEG analysis: limma / DESeq2 + clusterProfiler GO/KEGG/GSEA enrichment"),
+        emoji("⚡ TCGA survival: KM curves, Cox regression, nomogram construction"),
+      ],
+      softwareSkills: [
+        { skillName: "TwoSampleMR", iconifyTag: "vscode-icons:file-type-r" },
+        { skillName: "coloc", iconifyTag: "vscode-icons:file-type-r" },
+        { skillName: "limma", iconifyTag: "vscode-icons:file-type-r" },
+        { skillName: "DESeq2", iconifyTag: "vscode-icons:file-type-r" },
+        { skillName: "clusterProfiler", iconifyTag: "vscode-icons:file-type-r" },
+        { skillName: "survival", iconifyTag: "vscode-icons:file-type-r" },
+      ],
+    },
+    {
+      title: "Clinical ML & Pipeline Engineering",
+      lottieAnimationFile: "/lottie/build.json",
+      skills: [
+        emoji("⚡ Feature selection: LASSO + SVM-RFE; RCS restricted cubic splines"),
+        emoji("⚡ Multi-model comparison + ROC calibration + nomogram"),
+        emoji("⚡ Immune infiltration: CIBERSORT / ssGSEA"),
+        emoji("⚡ Snakemake workflow engineering with modular config-driven design"),
+      ],
+      softwareSkills: [
+        { skillName: "Snakemake", iconifyTag: "vscode-icons:file-type-python" },
+        { skillName: "scikit-learn", iconifyTag: "logos:scikit-learn" },
+        { skillName: "glmnet", iconifyTag: "vscode-icons:file-type-r" },
+        { skillName: "AutoDock", iconifyTag: "mdi:molecule" },
+        { skillName: "STRING", iconifyTag: "mdi:graph" },
+        { skillName: "Bash", iconifyTag: "vscode-icons:file-type-shell" },
       ],
     },
   ],
@@ -90,124 +96,93 @@ export const skillsSection: SkillsSectionType = {
 
 export const SkillBars: SkillBarsType[] = [
   {
-    Stack: "Frontend/Design", //Insert stack or technology you have experience in
-    progressPercentage: "85", //Insert relative proficiency in percentage
+    Stack: "R / Bioconductor",
+    progressPercentage: "95",
   },
   {
-    Stack: "Backend",
+    Stack: "Single-Cell Analysis (Seurat/Scanpy)",
+    progressPercentage: "92",
+  },
+  {
+    Stack: "Mendelian Randomization & Causal Inference",
     progressPercentage: "90",
   },
   {
-    Stack: "Programming",
-    progressPercentage: "95",
+    Stack: "Python / Machine Learning",
+    progressPercentage: "85",
+  },
+  {
+    Stack: "Snakemake / Pipeline Engineering",
+    progressPercentage: "80",
   },
 ];
 
 export const educationInfo: EducationType[] = [
   {
-    schoolName: "University of Central Punjab",
-    subHeader: "Bachelor of Science in Computer Science",
-    duration: "September 2017 - April 2020",
+    schoolName: "Your University",
+    subHeader: "Degree in Bioinformatics / Computational Biology",
+    duration: "",
     desc: "",
-    grade: "Grade A",
-    descBullets: [], // Array of Strings
+    grade: "",
+    descBullets: [],
   },
 ];
 
 export const experience: ExperienceType[] = [
   {
-    role: "Django Developer",
-    company: "Meganos Software",
-    companyLogo: "/img/icons/common/meganos.png",
-    date: "Aug 2022 - Present",
-    desc: "I crafted backends for diverse web apps, APIs, and WebSockets in e-commerce, podcasts, and property management. Managed server upkeep, deployments on Linux, Heroku, and AWS S3. Implemented PyTest for automated unit and integration testing, slashing 4 hours of manual testing each sprint, fortifying a dependable and flawless code foundation.",
-  },
-  {
-    role: "Full Stack Developer",
-    company: "Duseca Software",
-    companyLogo: "/img/icons/common/duseca_software_logo.jpeg",
-    date: "Jan 2022 - Sept 2023",
-    desc: "Crafted robust mobile application backends employing Django, Python, and REST APIs. Leveraged Django REST Framework, PostgreSQL, AWS, Firebase, Stripe, and WebSocket for efficient development. Collaborated across teams to surpass client expectations. Designed intuitive UIs, empowering clients to effortlessly manage their applications with a visually captivating interface.",
-    // descBullets: [
-    // 	"Lorem ipsum dolor sit amet, consdfgectetur adipiscing elit",
-    // 	"Lorem ipsum dolor sit amet, consectetur adipiscing elit",
-    // ],
-  },
-  {
-    role: "Full Stack Developer",
-    company: "ZRTechnologies",
-    companyLogo: "/img/icons/common/zrtech.jpeg",
-    date: "Aug 2022 - Jun 2023",
-    desc: "Crafting diverse web applications, I've elevated functionality and user engagement. Spearheaded Visual Portfolio, leveraging AI for captivating presentations from parsed text. Proficiently set up and optimized applications on Linux servers, guaranteeing smooth scalability and top-notch performance for seamless user experiences.",
-  },
-  {
-    role: "Backend Developer",
-    company: "Bleed-AI",
-    companyLogo: "/img/icons/common/bleedAI.jpg",
-    date: "Sept 2021 - Oct 2021",
-    desc: "As a Django developer at Bleed AI, I integrated a computer vision AI model to process YouTube URLs on a website. I used Django Channels and Websockets to show real-time processing and implemented threading to run multiple instances of the AI model. I also used jQuery for UI rendering and deployed the website on a Heroku server.",
+    role: "Bioinformatics Analyst",
+    company: "Freelance / Project-based",
+    companyLogo: "",
+    date: "2024 - Present",
+    desc: "Delivered 13+ end-to-end bioinformatics analysis projects spanning single-cell transcriptomics, spatial transcriptomics, Mendelian randomization, TCGA survival analysis, network pharmacology, immune infiltration, molecular docking, and clinical machine-learning modeling. Developed a reusable Snakemake-based analysis framework (CellOmicsFramework) for standardized single-cell and spatial transcriptomics pipelines.",
   },
 ];
 
 export const projects: ProjectType[] = [
   {
-    name: "developer-portfolio",
-    desc: "Software Developer Portfolio Template built with react.js and next.js bootstrap that helps you showcase your work and skills as a software developer.",
-    github: "https://github.com/1hanzla100/developer-portfolio",
-    link: "https://developer-portfolio-1hanzla100.vercel.app/",
+    name: "Projects Repository (13 Bioinformatics Projects)",
+    desc: "Complete code & documentation for 13 delivered analysis projects: Parkinson's scRNA (PIEZO1), Gastric Cancer multi-omics, NSCLC Network Pharmacology, High Myopia MR, Ovarian Cancer ceRNA, Ischemic Stroke biomarkers, Sepsis MR, Systemic Sclerosis MR, and more.",
+    github: "https://github.com/lpf057810/Projects",
+    link: "https://github.com/lpf057810/Projects",
   },
   {
-    name: "Giebo",
-    desc: "A Podcast Platform where creators can easily publish and sell their podcasts, and users can purchase with Handcash BitcoinSV, the future of fast and secure transactions.",
-    link: "https://gibeo.io/",
+    name: "Knowledge Base",
+    desc: "Comprehensive bioinformatics knowledge base including the CellOmicsFramework (Snakemake-based single-cell/spatial analysis pipeline) and iklSurvML (R package for survival machine learning).",
+    github: "https://github.com/lpf057810/knowledgebase",
+    link: "https://github.com/lpf057810/knowledgebase",
   },
   {
-    name: "O Mejor Oferta",
-    desc: "O Mejor Oferta is a mobile marketplace for buying and selling items nearby, helping users find deals on things they want and make money from items they no longer need.",
-    link: "https://play.google.com/store/apps/details?id=com.duseca.mejor_oferta",
+    name: "CellOmicsFramework",
+    desc: "Self-developed Snakemake framework for standardized single-cell and spatial transcriptomics analysis. Modular config-driven design covering QC, integration, clustering, annotation, and spatial deconvolution.",
+    github: "https://github.com/iyun-sh/CellOmicsFramework",
+    link: "https://github.com/iyun-sh/CellOmicsFramework",
   },
   {
-    name: "Hooligan Culture",
-    desc: "A Ecommerce Platform, where shopping meets the future! With HandCash BitcoinSV integration, you can authenticate and purchase products with ease and confidence.",
-    link: "https://hooliganculture.com/",
+    name: "iklSurvML",
+    desc: "R package for integrative survival machine learning — combining multiple ML algorithms for robust prognostic modeling.",
+    github: "https://github.com/sher-l/iklSurvML",
+    link: "https://github.com/sher-l/iklSurvML",
   },
 ];
 
-export const feedbacks: FeedbackType[] = [
-  {
-    name: "Syed Jamal",
-    role: "Frontend Developer at Meganos Software",
-    feedback:
-      "You were a wonderful addition to our team, alhumdulillah. I'm quite impressed with your abilities and professional practices. You approach problems from a unique perspective and always ask the right question. Finding a good teammate like Hanzla is extremely difficult. He has contributed to the growth of our organization and continues to do so. May Allah bless you with everything you desire.",
-  },
-  {
-    name: "Wajahat Malek",
-    role: "CEO at Duseca Software",
-    feedback:
-      "Hanzla has a deep understanding of web development technologies and is adept at using them to build scalable, robust, and secure web applications. He has worked on various projects, ranging from small-scale to large-scale, and has shown his ability to work collaboratively with others while maintaining a high level of productivity and quality. Hanzla is a pleasure to work with, and I have no doubt that he will be an asset to any team or organization. I highly recommend Hanzla for any Full Stack Django, React.js, or Blockchain development projects, and I wish him all the best in his future endeavors.",
-  },
-  {
-    name: "Zaid Zaffar",
-    role: "CEO at ZR Technologies",
-    feedback:
-      "Very skilled at what he does and has an in depth knowledge of Django and he's always ready to handle any challenges thrown at him. He's been a valuable member of my team and i look forward to working with him in the years to come",
-  },
-];
+export const feedbacks: FeedbackType[] = [];
 
 // See object prototype on /types/section.ts page
 export const seoData: SEODataType = {
-  title: "Hanzla Tauqeer",
+  title: "Bioinformatics Analyst Portfolio",
   description: greetings.description,
-  author: "Hanzla Tauqeer",
-  image: "https://avatars.githubusercontent.com/u/59178380?v=4",
-  url: "https://developer-portfolio-1hanzla100.vercel.app",
+  author: "Bioinformatics Analyst",
+  image: "https://avatars.githubusercontent.com/u/your-github-id?v=4",
+  url: "https://lpf057810.github.io",
   keywords: [
-    "Hanzla",
-    "Hanzla Tauqeer",
-    "@1hanzla100",
-    "1hanzla100",
+    "Bioinformatics",
+    "Single-cell",
+    "Spatial Transcriptomics",
+    "Mendelian Randomization",
+    "Multi-omics",
+    "Seurat",
+    "Snakemake",
+    "TCGA",
     "Portfolio",
-    "Hanzla Portfolio ",
-    "Hanzla Tauqeer Portfolio",
   ],
 };
