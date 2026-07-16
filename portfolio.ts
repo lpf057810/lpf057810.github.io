@@ -12,10 +12,10 @@ import {
 } from "./types/sections";
 
 export const greetings: GreetingsType = {
-  name: "Bioinformatics Analyst",
-  title: "Hi all, I'm a Bioinformatics Analyst",
+  name: "Bioinformatics & Cheminformatics Engineer",
+  title: "Hi all, I'm a Bioinformatics & Cheminformatics Engineer",
   description:
-    "I'm a bioinformatics analyst specializing in single-cell/spatial transcriptomics, Mendelian randomization, multi-omics integration, and clinical machine-learning modeling. I have delivered 13+ end-to-end analysis projects covering scRNA-seq (Seurat/Harmony), spatial transcriptomics (RCTD), causal inference (TwoSampleMR/coloc), TCGA survival analysis, network pharmacology, immune infiltration, and molecular docking. I also build reusable analysis frameworks with Snakemake to standardize and scale bioinformatics pipelines.",
+    "I'm a bioinformatics & cheminformatics engineer focused on AI-driven drug target discovery. I design and maintain data-analysis pipelines that span the full target-discovery loop — from multi-omics data integration (NGS, scRNA-seq, methylation, TCGA/GEO/DepMap databases) and causal target prioritization (eQTL/pQTL MR + colocalization), to drug-target network construction, molecular docking, and compound-target interaction analysis. I build reproducible Snakemake/Docker workflows and have a strong interest in aging, neurodegenerative, and metabolic disease research.",
   resumeLink: "#",
 };
 
@@ -34,61 +34,60 @@ export const socialLinks: SocialLinksType = {
 
 export const skillsSection: SkillsSectionType = {
   title: "What I do",
-  subTitle: "BIOINFORMATICS ANALYST PASSIONATE ABOUT MULTI-OMICS DATA & CLINICAL INSIGHTS",
+  subTitle: "BIOINFORMATICS + CHEMOINFORMATICS DATA PIPELINES FOR AI-DRIVEN DRUG DISCOVERY",
   data: [
     {
-      title: "Single-Cell & Spatial Transcriptomics",
+      title: "Multi-omics Data Integration & Analysis Scripts",
       lottieAnimationFile: "/lottie/skills/fullstack.json",
       skills: [
-        emoji("⚡ Seurat v5 pipeline: QC → normalization → Harmony integration → clustering → annotation"),
-        emoji("⚡ Cell type annotation with CellMarker + SingleR"),
-        emoji("⚡ Spatial transcriptomics: Space Ranger output parsing + RCTD deconvolution"),
-        emoji("⚡ Custom UMAP/tSNE visualization with scCustomize"),
+        emoji("⚡ NGS data pipelines: Bulk-RNA, DNA, scRNA-seq, methylation & CNV data acquisition, QC, fusion"),
+        emoji("⚡ Public database mining: GEO, ENCODE, TCGA, DepMap, OMIM, gnomAD, ClinVar"),
+        emoji("⚡ Drug-target & PPI network construction with STRING, pathway enrichment (GO/KEGG/GSEA)"),
+        emoji("⚡ Reproducible workflows with Snakemake + Docker; data visualization & reporting"),
       ],
       softwareSkills: [
         { skillName: "R", iconifyTag: "logos:r" },
-        { skillName: "Seurat", iconifyTag: "vscode-icons:file-type-r" },
         { skillName: "Python", iconifyTag: "logos:python" },
-        { skillName: "Scanpy", iconifyTag: "logos:python" },
-        { skillName: "Linux", iconifyTag: "logos:linux-tux" },
+        { skillName: "Seurat", iconifyTag: "vscode-icons:file-type-r" },
+        { skillName: "Snakemake", iconifyTag: "vscode-icons:file-type-python" },
         { skillName: "Docker", iconifyTag: "logos:docker-icon" },
-        { skillName: "Git", iconifyTag: "akar-icons:github-fill" },
+        { skillName: "Linux/Bash", iconifyTag: "logos:linux-tux" },
       ],
     },
     {
-      title: "Statistical Genomics & Causal Inference",
+      title: "Causal Inference & Drug Target Prioritization",
       lottieAnimationFile: "/lottie/skills/cloudinfra.json",
       skills: [
         emoji("⚡ Mendelian Randomization: eQTL / pQTL / mQTL three-omics MR with TwoSampleMR"),
-        emoji("⚡ Colocalization analysis (coloc) + comprehensive sensitivity tests"),
-        emoji("⚡ DEG analysis: limma / DESeq2 + clusterProfiler GO/KEGG/GSEA enrichment"),
-        emoji("⚡ TCGA survival: KM curves, Cox regression, nomogram construction"),
+        emoji("⚡ Colocalization (coloc) + comprehensive sensitivity tests for causal target validation"),
+        emoji("⚡ Target prioritization: integrating GWAS + QTL + survival + pathway evidence"),
+        emoji("⚡ TCGA survival: KM curves, Cox regression, nomogram for clinical target validation"),
       ],
       softwareSkills: [
         { skillName: "TwoSampleMR", iconifyTag: "vscode-icons:file-type-r" },
         { skillName: "coloc", iconifyTag: "vscode-icons:file-type-r" },
         { skillName: "limma", iconifyTag: "vscode-icons:file-type-r" },
         { skillName: "DESeq2", iconifyTag: "vscode-icons:file-type-r" },
-        { skillName: "clusterProfiler", iconifyTag: "vscode-icons:file-type-r" },
         { skillName: "survival", iconifyTag: "vscode-icons:file-type-r" },
+        { skillName: "GWAS", iconifyTag: "mdi:dna" },
       ],
     },
     {
-      title: "Clinical ML & Pipeline Engineering",
+      title: "Cheminformatics, Molecular Docking & AI/ML",
       lottieAnimationFile: "/lottie/build.json",
       skills: [
-        emoji("⚡ Feature selection: LASSO + SVM-RFE; RCS restricted cubic splines"),
-        emoji("⚡ Multi-model comparison + ROC calibration + nomogram"),
-        emoji("⚡ Immune infiltration: CIBERSORT / ssGSEA"),
-        emoji("⚡ Snakemake workflow engineering with modular config-driven design"),
+        emoji("⚡ Network pharmacology: compound-target mapping, active-ingredient screening, hub-gene ID"),
+        emoji("⚡ Molecular docking: AutoDock Vina compound-protein binding affinity prediction"),
+        emoji("⚡ Compound data processing: SMILES, molecular fingerprints, drug-likeness (Lipinski) evaluation"),
+        emoji("⚡ Clinical ML: LASSO + SVM-RFE feature selection, immune deconvolution (CIBERSORT/ssGSEA)"),
       ],
       softwareSkills: [
-        { skillName: "Snakemake", iconifyTag: "vscode-icons:file-type-python" },
-        { skillName: "scikit-learn", iconifyTag: "logos:scikit-learn" },
-        { skillName: "glmnet", iconifyTag: "vscode-icons:file-type-r" },
         { skillName: "AutoDock", iconifyTag: "mdi:molecule" },
+        { skillName: "RDKit", iconifyTag: "logos:python" },
         { skillName: "STRING", iconifyTag: "mdi:graph" },
-        { skillName: "Bash", iconifyTag: "vscode-icons:file-type-shell" },
+        { skillName: "scikit-learn", iconifyTag: "logos:scikit-learn" },
+        { skillName: "clusterProfiler", iconifyTag: "vscode-icons:file-type-r" },
+        { skillName: "Cytoscape", iconifyTag: "mdi:graph-outline" },
       ],
     },
   ],
@@ -96,31 +95,35 @@ export const skillsSection: SkillsSectionType = {
 
 export const SkillBars: SkillBarsType[] = [
   {
-    Stack: "R / Bioconductor",
-    progressPercentage: "95",
-  },
-  {
-    Stack: "Single-Cell Analysis (Seurat/Scanpy)",
+    Stack: "Multi-omics Data Integration & Pipeline Development",
     progressPercentage: "92",
   },
   {
-    Stack: "Mendelian Randomization & Causal Inference",
-    progressPercentage: "90",
-  },
-  {
-    Stack: "Python / Machine Learning",
+    Stack: "Cheminformatics & Molecular Docking",
     progressPercentage: "85",
   },
   {
-    Stack: "Snakemake / Pipeline Engineering",
-    progressPercentage: "80",
+    Stack: "Mendelian Randomization & Drug Target Prioritization",
+    progressPercentage: "90",
+  },
+  {
+    Stack: "R / Python / Bioconductor",
+    progressPercentage: "95",
+  },
+  {
+    Stack: "Single-Cell & Spatial Transcriptomics (Seurat/Scanpy)",
+    progressPercentage: "92",
+  },
+  {
+    Stack: "Snakemake / Docker Workflow Engineering",
+    progressPercentage: "82",
   },
 ];
 
 export const educationInfo: EducationType[] = [
   {
     schoolName: "Your University",
-    subHeader: "Degree in Bioinformatics / Computational Biology",
+    subHeader: "Master's in Bioinformatics / Computational Biology",
     duration: "",
     desc: "",
     grade: "",
@@ -130,38 +133,43 @@ export const educationInfo: EducationType[] = [
 
 export const experience: ExperienceType[] = [
   {
-    role: "Bioinformatics Analyst",
+    role: "Bioinformatics & Cheminformatics Analyst",
     company: "Freelance / Project-based",
     companyLogo: "",
     date: "2024 - Present",
-    desc: "Delivered 13+ end-to-end bioinformatics analysis projects spanning single-cell transcriptomics, spatial transcriptomics, Mendelian randomization, TCGA survival analysis, network pharmacology, immune infiltration, molecular docking, and clinical machine-learning modeling. Developed a reusable Snakemake-based analysis framework (CellOmicsFramework) for standardized single-cell and spatial transcriptomics pipelines.",
+    desc: "Delivered 13+ end-to-end analysis projects covering the full AI drug-discovery data pipeline — from multi-omics data integration (GEO/TCGA/DepMap) and causal target prioritization (eQTL/pQTL MR + colocalization), to drug-target network construction, molecular docking, and clinical ML biomarker modeling. Developed reusable Snakemake/Docker pipelines for reproducible, scalable analysis.",
+    descBullets: [
+      "Built compound-target & PPI networks via network pharmacology + molecular docking (AutoDock)",
+      "Prioritized therapeutic targets integrating GWAS + QTL + survival + pathway evidence",
+      "Engineered modular, config-driven Snakemake pipelines (CellOmicsFramework) with Docker support",
+    ],
   },
 ];
 
 export const projects: ProjectType[] = [
   {
-    name: "Projects Repository (13 Bioinformatics Projects)",
-    desc: "Complete code & documentation for 13 delivered analysis projects: Parkinson's scRNA (PIEZO1), Gastric Cancer multi-omics, NSCLC Network Pharmacology, High Myopia MR, Ovarian Cancer ceRNA, Ischemic Stroke biomarkers, Sepsis MR, Systemic Sclerosis MR, and more.",
+    name: "Projects Repository (13 Drug Discovery Pipelines)",
+    desc: "End-to-end code & docs for 13 analysis projects spanning bio + cheminformatics: NSCLC Network Pharmacology (compound-target networks + molecular docking), Parkinson's scRNA (PIEZO1), Gastric Cancer multi-omics, High Myopia MR (causal target prioritization), Ovarian Cancer ceRNA, Ischemic Stroke biomarkers, Sepsis MR, Systemic Sclerosis MR, and more.",
     github: "https://github.com/lpf057810/Projects",
     link: "https://github.com/lpf057810/Projects",
   },
   {
-    name: "Knowledge Base",
-    desc: "Comprehensive bioinformatics knowledge base including the CellOmicsFramework (Snakemake-based single-cell/spatial analysis pipeline) and iklSurvML (R package for survival machine learning).",
-    github: "https://github.com/lpf057810/knowledgebase",
-    link: "https://github.com/lpf057810/knowledgebase",
-  },
-  {
-    name: "CellOmicsFramework",
-    desc: "Self-developed Snakemake framework for standardized single-cell and spatial transcriptomics analysis. Modular config-driven design covering QC, integration, clustering, annotation, and spatial deconvolution.",
+    name: "CellOmicsFramework (Snakemake Pipeline)",
+    desc: "Self-developed Snakemake framework for standardized single-cell and spatial transcriptomics analysis — modular, config-driven design covering QC, batch-effect integration (Harmony), clustering, cell-type annotation, and spatial deconvolution (RCTD). Dockerized for reproducible, scalable deployment.",
     github: "https://github.com/iyun-sh/CellOmicsFramework",
     link: "https://github.com/iyun-sh/CellOmicsFramework",
   },
   {
-    name: "iklSurvML",
-    desc: "R package for integrative survival machine learning — combining multiple ML algorithms for robust prognostic modeling.",
+    name: "iklSurvML (Integrative Survival ML)",
+    desc: "R package for integrative survival machine learning — combining LASSO, SVM-RFE, and RSF for robust prognostic biomarker modeling and clinical target validation.",
     github: "https://github.com/sher-l/iklSurvML",
     link: "https://github.com/sher-l/iklSurvML",
+  },
+  {
+    name: "Knowledge Base",
+    desc: "Comprehensive bioinformatics & cheminformatics knowledge base including CellOmicsFramework, iklSurvML, and curated reference materials for multi-omics integration, network pharmacology, and causal inference workflows.",
+    github: "https://github.com/lpf057810/knowledgebase",
+    link: "https://github.com/lpf057810/knowledgebase",
   },
 ];
 
@@ -169,19 +177,26 @@ export const feedbacks: FeedbackType[] = [];
 
 // See object prototype on /types/section.ts page
 export const seoData: SEODataType = {
-  title: "Bioinformatics Analyst Portfolio",
+  title: "Bioinformatics & Cheminformatics Engineer | AI Drug Discovery Portfolio",
   description: greetings.description,
-  author: "Bioinformatics Analyst",
+  author: "Bioinformatics & Cheminformatics Engineer",
   image: "https://avatars.githubusercontent.com/u/your-github-id?v=4",
   url: "https://lpf057810.github.io",
   keywords: [
     "Bioinformatics",
+    "Cheminformatics",
+    "AI Drug Discovery",
+    "Drug Target Discovery",
+    "Multi-omics Integration",
+    "Network Pharmacology",
+    "Molecular Docking",
+    "Mendelian Randomization",
+    "Chemo. ML",
+    "Snakemake",
     "Single-cell",
     "Spatial Transcriptomics",
-    "Mendelian Randomization",
-    "Multi-omics",
-    "Seurat",
-    "Snakemake",
+    "RDKit",
+    "AutoDock",
     "TCGA",
     "Portfolio",
   ],
