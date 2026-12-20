@@ -1,0 +1,14 @@
+<script>
+  document.querySelectorAll<HTMLButtonElement>("button[data-bib]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const pre = document.getElementById(btn.dataset.bib!);
+      if (!pre) return;
+      pre.classList.toggle("open");
+      try {
+        await navigator.clipboard.writeText(pre.textContent ?? "");
+      } catch {
+        /* clipboard may be unavailable on http; the BibTeX stays visible */
+      }
+    });
+  });
+</script>

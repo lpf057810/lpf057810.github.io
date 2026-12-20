@@ -1,0 +1,36 @@
+---
+import type { Lang } from "../data/profile";
+import type { Publication } from "../data/publications";
+import { SELF } from "../data/publications";
+import { ui, t } from "../i18n/ui";
+
+interface Props { pub: Publication; lang: Lang; index: number }
+const { pub, lang, index } = Astro.props;
+const key = `lou${pub.year}${pub.title.split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, "")}`;
+const authorsBib = pub.authors.join(" and ");
+const bib = pub.type === "journal"
+  ? `@article{${key},\n  title   = {${pub.title}},\n  author  = {${authorsBib}},\n  journal = {${pub.venue}},\n  year    = {${pub.year}},\n  note    = {${pub.details}},\n  doi     = {${pub.doi}}\n}`
+  : `@inproceedings{${key},\n  title     = {${pub.title}},\n  author    = {${authorsBib}},\n  booktitle = {${pub.venue}},\n  year      = {${pub.year}},\n  note      = {${pub.details}},\n  doi       = {${pub.doi}}\n}`;
+const bibId = `bib-${index}`;
+---
+<article class="pub">
+  <div>
+    <span class={`badge ${pub.type}`}>{pub.venueShort} {pub.year}</span>
+    <span class="pub-title">{pub.title}</span>
+  </div>
+  <div class="pub-authors">
+    {pub.authors.map((a, i) => (
+      <>{a === SELF ? <strong>{a}{pub.equalContribution ? "*" : ""}</strong> : a}{i < pub.authors.length - 1 ? ", " : ""}</>
+    ))}
+  </div>
+  <div class="pub-venue">{pub.venue}, {pub.year}. {pub.details}</div>
+  <p class="pub-summary">
+    {pub.highlights.map((h) => <span class="hl">{t(h, lang)}</span>)}
+    {t(pub.summary, lang)}
+  </p>
+  <div class="pub-actions">
+    <a class="btn" href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener">DOI</a>
+    <button class="btn" type="button" data-bib={bibId}>{t(ui.labels.bibtex, lang)}</button>
+  </div>
+  <pre class="bib" id={bibId}>{bib}</pre>
+</article>

@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import PubItem from "../components/PubItem.astro";
+import ProjectItem from "../components/ProjectItem.astro";
+import BibScript from "../components/BibScript.astro";
+import type { Lang } from "../data/profile";
+import { profile, news } from "../data/profile";
+import { publications } from "../data/publications";
+import { projects } from "../data/projects";
+import { ui, t, path } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} page="">
+  <section class="hero">
+    <img src={profile.photo} alt={t(profile.name, lang)} width="220" height="220" />
+    <div>
+      <h1>{t(profile.name, lang)}<span class="alt-name">{t(profile.altName, lang)}</span></h1>
+      <div class="role">{t(profile.role, lang)} · {t(profile.location, lang)}</div>
+      <div class="bio">
+        {profile.bio[lang].map((p) => <p set:html={p} />)}
+      </div>
+      <div class="links">
+        <a class="pill" href={`mailto:${profile.email}`}>✉ {profile.email}</a>
+        <a class="pill" href={profile.github} target="_blank" rel="noopener">GitHub</a>
+        <a class="pill" href={path(lang, "cv")}>{t(ui.nav.cv, lang)}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="two-col">
+    <section>
+      <h2>{t(ui.sections.interests, lang)}</h2>
+      <ul class="plain">{profile.interests[lang].map((i) => <li>• {i}</li>)}</ul>
+    </section>
+    <section>
+      <h2>{t(ui.sections.education, lang)}</h2>
+      <ul class="plain">
+        {profile.education.map((e) => (
+          <li class="edu-item"><strong>{t(e.degree, lang)}</strong><span class="muted small">{t(e.school, lang)} · {e.period}</span></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2>{t(ui.sections.news, lang)}</h2>
+    <ul class="news">
+      {news.map((n) => <li><span class="date">{n.date}</span><span set:html={t(n.text, lang)} /></li>)}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{t(ui.sections.selectedPubs, lang)}</h2>
+    {publications.slice(0, 3).map((pub, i) => <PubItem pub={pub} lang={lang} index={i} />)}
+    <p><a href={path(lang, "publications")}>{t(ui.sections.allPubs, lang)}</a></p>
+  </section>
+
+  <section>
+    <h2>{t(ui.sections.featured, lang)}</h2>
+    {projects.slice(0, 2).map((project) => <ProjectItem project={project} lang={lang} compact />)}
+    <p><a href={path(lang, "projects")}>{t(ui.sections.allProjects, lang)}</a></p>
+  </section>
+  <BibScript />
+</Base>
