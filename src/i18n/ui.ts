@@ -25,8 +25,8 @@ export const ui = {
     bibtex: { en: "BibTeX", zh: "BibTeX" },
     copied: { en: "Copied", zh: "已复制" },
     pubNote: {
-      en: "Author lists are shown exactly as published; my name is in bold.",
-      zh: "作者顺序与正式发表版本一致，本人姓名加粗。",
+      en: "Author lists are shown exactly as published; my name is in bold (* indicates equal contribution / co-first author).",
+      zh: "作者顺序与正式发表版本一致，本人姓名加粗（* 表示同等贡献 / 共同第一作者）。",
     },
     projectNote: {
       en: "Project pages describe architecture, methods and aggregate metrics only. Source code and client data are private.",

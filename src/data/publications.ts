@@ -27,11 +27,13 @@ export const publications: Publication[] = [
     details: "171(5): 1079–1089",
     doi: "10.1016/j.jtcvs.2025.09.039",
     type: "journal",
+    equalContribution: true,
     summary: {
       en: "Retrospective cohort of 9,974 isolated CABG patients; RFECV feature selection and interpretable machine learning identify preoperative drivers of failure to rescue.",
       zh: "基于 9,974 例孤立性 CABG 回顾性队列，结合 RFECV 特征选择与可解释机器学习，识别术后救援失败的术前风险因素。",
     },
     highlights: [
+      { en: "Co-first author", zh: "共同第一作者" },
       { en: "Random forest AUPRC 0.78 on a highly imbalanced outcome", zh: "在高度不平衡结局上随机森林 AUPRC 0.78" },
       { en: "SHAP ranks top-12 preoperative risk factors (age, albumin, bilirubin …)", zh: "SHAP 给出前 12 位术前风险因素（年龄、白蛋白、胆红素等）" },
     ],
