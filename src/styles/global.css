@@ -85,13 +85,21 @@ pre.bib { display: none; background: var(--soft); border-radius: var(--radius); 
 pre.bib.open { display: block; }
 
 /* projects */
-.project { display: grid; grid-template-columns: 260px 1fr; gap: 26px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.project { display: grid; grid-template-columns: 340px 1fr; gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.project.compact { grid-template-columns: 270px 1fr; padding: 20px 0; }
 .project:last-child { border-bottom: 0; }
 .project .fig { background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
 .project .fig svg { width: 100%; height: auto; display: block; }
-.project ul { margin: 8px 0 0; padding-left: 18px; }
-.project li { margin-bottom: 4px; font-size: .95rem; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.project .real-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.project .real-figs img { width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line); background: #fff; }
+.project .fig-cap { font-size: .8rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.project .eyebrow { font-size: .78rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 3px; }
+.project .case-study { margin-top: 10px; font-size: .93rem; }
+.project .case-study p { margin: 6px 0 2px; }
+.project .case-study .outcome { background: var(--accent-soft); padding: 6px 10px; border-radius: 6px; margin-top: 8px; }
+.project ul { margin: 4px 0 0; padding-left: 18px; }
+.project li { margin-bottom: 4px; font-size: .92rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .tag { font-size: .75rem; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 7px; color: var(--muted); }
 .note { background: var(--soft); border-left: 3px solid var(--accent); padding: 8px 14px; font-size: .9rem; color: var(--muted); border-radius: 0 var(--radius) var(--radius) 0; }
 

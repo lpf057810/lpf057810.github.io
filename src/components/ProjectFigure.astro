@@ -1,70 +1,111 @@
 ---
-interface Props { kind: "platform" | "modules" | "rag" | "spatial" }
+interface Props { kind: "platform" | "modules" | "clinical" | "spatial" }
 const { kind } = Astro.props;
 ---
 {kind === "platform" && (
-  <svg viewBox="0 0 260 170" role="img" aria-label="Platform architecture diagram">
-    <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1a5fb4"/></marker></defs>
-    <rect x="8" y="10" width="72" height="34" rx="6" fill="#fff" stroke="#1a5fb4"/><text x="44" y="31" font-size="10" text-anchor="middle" fill="#1f2328">Analysis plan</text>
-    <rect x="94" y="10" width="72" height="34" rx="6" fill="#e8f0fb" stroke="#1a5fb4"/><text x="130" y="25" font-size="9.5" text-anchor="middle" fill="#1f2328">Plan compiler</text><text x="130" y="37" font-size="8" text-anchor="middle" fill="#5b636e">contracts · gates</text>
-    <rect x="180" y="10" width="72" height="34" rx="6" fill="#fff" stroke="#1a5fb4"/><text x="216" y="31" font-size="10" text-anchor="middle" fill="#1f2328">Task graph</text>
-    <line x1="80" y1="27" x2="92" y2="27" stroke="#1a5fb4" marker-end="url(#a1)"/><line x1="166" y1="27" x2="178" y2="27" stroke="#1a5fb4" marker-end="url(#a1)"/>
-    <rect x="8" y="66" width="244" height="40" rx="6" fill="#fff" stroke="#0f766e"/>
-    <text x="130" y="82" font-size="9.5" text-anchor="middle" fill="#1f2328">Multi-agent orchestration</text>
-    <text x="130" y="96" font-size="8" text-anchor="middle" fill="#5b636e">179 modules · bulk · scRNA · spatial · MR · ML</text>
-    <line x1="216" y1="44" x2="216" y2="64" stroke="#1a5fb4" marker-end="url(#a1)"/>
-    <rect x="8" y="124" width="116" height="36" rx="6" fill="#f6f8fa" stroke="#7c3aed"/><text x="66" y="140" font-size="9" text-anchor="middle" fill="#1f2328">Go gateway</text><text x="66" y="152" font-size="8" text-anchor="middle" fill="#5b636e">per-user isolation</text>
-    <rect x="136" y="124" width="116" height="36" rx="6" fill="#f6f8fa" stroke="#7c3aed"/><text x="194" y="140" font-size="9" text-anchor="middle" fill="#1f2328">Verified report</text><text x="194" y="152" font-size="8" text-anchor="middle" fill="#5b636e">119 tests · fact sheet</text>
-    <line x1="194" y1="106" x2="194" y2="122" stroke="#1a5fb4" marker-end="url(#a1)"/>
+  <svg viewBox="0 0 360 230" role="img" aria-label="AI-Native Multi-Tenant Platform Architecture">
+    <defs>
+      <marker id="arr-p" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0 L7,3.5 L0,7 z" fill="#1a5fb4" />
+      </marker>
+    </defs>
+    <text x="12" y="16" font-size="9" font-weight="700" fill="#5b636e" letter-spacing="0.6">CONTROL &amp; ISOLATION ARCHITECTURE</text>
+    <rect x="12" y="26" width="98" height="44" rx="6" fill="#fff" stroke="#1a5fb4" stroke-width="1.3" />
+    <text x="61" y="44" font-size="10" font-weight="600" text-anchor="middle" fill="#1f2328">Go Gateway</text>
+    <text x="61" y="58" font-size="8.2" text-anchor="middle" fill="#5b636e">Auth · WS · Route</text>
+
+    <rect x="132" y="26" width="102" height="44" rx="6" fill="#e8f0fb" stroke="#1a5fb4" stroke-width="1.3" />
+    <text x="183" y="44" font-size="10" font-weight="600" text-anchor="middle" fill="#1f2328">Plan Compiler</text>
+    <text x="183" y="58" font-size="8.2" text-anchor="middle" fill="#5b636e">4 Phases · Gates</text>
+
+    <rect x="256" y="26" width="92" height="44" rx="6" fill="#fff" stroke="#0f766e" stroke-width="1.3" />
+    <text x="302" y="44" font-size="10" font-weight="600" text-anchor="middle" fill="#1f2328">Fact Sheet</text>
+    <text x="302" y="58" font-size="8.2" text-anchor="middle" fill="#5b636e">Adopted Runs</text>
+
+    <line x1="110" y1="48" x2="130" y2="48" stroke="#1a5fb4" stroke-width="1.2" marker-end="url(#arr-p)" />
+    <line x1="234" y1="48" x2="254" y2="48" stroke="#1a5fb4" stroke-width="1.2" marker-end="url(#arr-p)" />
+
+    <rect x="12" y="88" width="336" height="62" rx="6" fill="#fff" stroke="#0f766e" stroke-width="1.3" />
+    <text x="22" y="105" font-size="9.5" font-weight="600" fill="#0f766e">Per-User OS-Isolated Workers (5+ Concurrent Accounts)</text>
+    <rect x="22" y="114" width="98" height="26" rx="4" fill="#f6f8fa" stroke="#d0d7de" />
+    <text x="71" y="130" font-size="8.5" text-anchor="middle" fill="#1f2328">179 Modules</text>
+    <rect x="131" y="114" width="98" height="26" rx="4" fill="#f6f8fa" stroke="#d0d7de" />
+    <text x="180" y="130" font-size="8.5" text-anchor="middle" fill="#1f2328">49 JSON Schemas</text>
+    <rect x="240" y="114" width="98" height="26" rx="4" fill="#f6f8fa" stroke="#d0d7de" />
+    <text x="289" y="130" font-size="8.5" text-anchor="middle" fill="#1f2328">Failover Proxy</text>
+    <line x1="183" y1="70" x2="183" y2="86" stroke="#1a5fb4" stroke-width="1.2" marker-end="url(#arr-p)" />
+
+    <rect x="12" y="168" width="160" height="48" rx="6" fill="#f6f8fa" stroke="#7c3aed" stroke-width="1.2" />
+    <text x="92" y="188" font-size="9.5" font-weight="600" text-anchor="middle" fill="#1f2328">Cython Immutable Releases</text>
+    <text x="92" y="203" font-size="8.2" text-anchor="middle" fill="#5b636e">Zero-downtime active-job guard</text>
+
+    <rect x="188" y="168" width="160" height="48" rx="6" fill="#f6f8fa" stroke="#7c3aed" stroke-width="1.2" />
+    <text x="268" y="188" font-size="9.5" font-weight="600" text-anchor="middle" fill="#1f2328">119 / 119 Regression Tests</text>
+    <text x="268" y="203" font-size="8.2" text-anchor="middle" fill="#5b636e">14 Suites · Auditable DOCX/HTML</text>
+    <line x1="180" y1="150" x2="180" y2="166" stroke="#1a5fb4" stroke-width="1.2" marker-end="url(#arr-p)" />
   </svg>
 )}
 {kind === "modules" && (
-  <svg viewBox="0 0 260 170" role="img" aria-label="Four-layer module standard">
+  <div class="real-figs">
+    <img src="/images/projects/20_consensus_matrix.png" alt="MOVICS consensus similarity matrix on TCGA-BRCA demo" loading="lazy" />
+    <img src="/images/projects/24_km_survival.png" alt="MOVICS Kaplan-Meier survival curves by consensus subtype" loading="lazy" />
+  </div>
+)}
+{kind === "clinical" && (
+  <svg viewBox="0 0 360 230" role="img" aria-label="Leakage-Free Clinical Risk Modeling Workflow">
+    <defs>
+      <marker id="arr-c" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0 L7,3.5 L0,7 z" fill="#0f766e" />
+      </marker>
+    </defs>
+    <text x="12" y="16" font-size="9" font-weight="700" fill="#5b636e" letter-spacing="0.6">COHORTS &amp; LEAKAGE-FREE PIPELINE</text>
     {[
-      ["Ownership", "provenance · license · third-party", "#0f766e"],
-      ["Portability", "zero host paths · configurable env", "#1a5fb4"],
-      ["Reproducibility", "locked env · demo data · rebuild", "#7c3aed"],
-      ["Deliverability", "contracts · tests · CI · versions", "#b45309"],
-    ].map(([title, sub, color], i) => (
+      ["JTCVS 2026 · CABG", "n = 9,974 · 35 vars", "AUPRC 0.78", 28],
+      ["IEEE BIBM · NSDUH", "n = 87,507 · 50 vars", "PR-AUC 0.874", 78],
+      ["Viatris · Statin RWS", "n = 732 · ICH-GCP", "AUC 0.78 / 0.80", 128],
+    ].map(([title, sub, metric, y]) => (
       <g>
-        <rect x={10 + i * 6} y={12 + i * 38} width={240 - i * 12} height="32" rx="6" fill="#fff" stroke={color} />
-        <text x="130" y={26 + i * 38} font-size="10" text-anchor="middle" fill="#1f2328" font-weight="600">{title}</text>
-        <text x="130" y={38 + i * 38} font-size="8" text-anchor="middle" fill="#5b636e">{sub}</text>
+        <rect x="12" y={Number(y)} width="208" height="40" rx="6" fill="#fff" stroke="#1a5fb4" stroke-width="1.2" />
+        <text x="22" y={Number(y) + 16} font-size="9.5" font-weight="600" fill="#1f2328">{title}</text>
+        <text x="22" y={Number(y) + 30} font-size="8.2" fill="#5b636e">{sub}</text>
+        <rect x="234" y={Number(y) + 4} width="114" height="32" rx="6" fill="#e8f0fb" stroke="#0f766e" stroke-width="1.2" />
+        <text x="291" y={Number(y) + 24} font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">{metric}</text>
+        <line x1="220" y1={Number(y) + 20} x2="232" y2={Number(y) + 20} stroke="#0f766e" stroke-width="1.2" marker-end="url(#arr-c)" />
       </g>
     ))}
-  </svg>
-)}
-{kind === "rag" && (
-  <svg viewBox="0 0 260 170" role="img" aria-label="Hybrid retrieval pipeline">
-    <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1a5fb4"/></marker></defs>
-    <rect x="80" y="8" width="100" height="28" rx="6" fill="#fff" stroke="#1a5fb4"/><text x="130" y="26" font-size="10" text-anchor="middle" fill="#1f2328">Analysis question</text>
-    <rect x="14" y="56" width="104" height="34" rx="6" fill="#e8f0fb" stroke="#1a5fb4"/><text x="66" y="71" font-size="9.5" text-anchor="middle" fill="#1f2328">bge-m3 dense</text><text x="66" y="83" font-size="8" text-anchor="middle" fill="#5b636e">semantic match</text>
-    <rect x="142" y="56" width="104" height="34" rx="6" fill="#e8f0fb" stroke="#1a5fb4"/><text x="194" y="71" font-size="9.5" text-anchor="middle" fill="#1f2328">BM25 sparse</text><text x="194" y="83" font-size="8" text-anchor="middle" fill="#5b636e">exact terms</text>
-    <line x1="110" y1="36" x2="80" y2="54" stroke="#1a5fb4" marker-end="url(#a2)"/><line x1="150" y1="36" x2="180" y2="54" stroke="#1a5fb4" marker-end="url(#a2)"/>
-    <rect x="60" y="106" width="140" height="24" rx="6" fill="#fff" stroke="#0f766e"/><text x="130" y="122" font-size="9.5" text-anchor="middle" fill="#1f2328">Rank fusion · 1,938 cards</text>
-    <line x1="66" y1="90" x2="110" y2="104" stroke="#1a5fb4" marker-end="url(#a2)"/><line x1="194" y1="90" x2="150" y2="104" stroke="#1a5fb4" marker-end="url(#a2)"/>
-    <rect x="40" y="140" width="180" height="24" rx="6" fill="#f6f8fa" stroke="#7c3aed"/><text x="130" y="156" font-size="9" text-anchor="middle" fill="#1f2328">Answer + cited, verified source</text>
-    <line x1="130" y1="130" x2="130" y2="138" stroke="#1a5fb4" marker-end="url(#a2)"/>
+    <rect x="12" y="182" width="336" height="36" rx="6" fill="#f6f8fa" stroke="#7c3aed" stroke-width="1.2" />
+    <text x="180" y="198" font-size="9.2" font-weight="600" text-anchor="middle" fill="#1f2328">Train-Only RFECV · Imbalanced PR Evaluation</text>
+    <text x="180" y="211" font-size="8.2" text-anchor="middle" fill="#5b636e">SHAP Attribution + Decision Curve Analysis (DCA)</text>
   </svg>
 )}
 {kind === "spatial" && (
-  <svg viewBox="0 0 260 170" role="img" aria-label="Cross-scale evidence chain">
-    <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1a5fb4"/></marker></defs>
+  <svg viewBox="0 0 360 230" role="img" aria-label="Cross-Scale Bulk, Single-Cell and Spatial Evidence Chain">
+    <defs>
+      <marker id="arr-s" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0 L7,3.5 L0,7 z" fill="#1a5fb4" />
+      </marker>
+    </defs>
+    <text x="12" y="16" font-size="9" font-weight="700" fill="#5b636e" letter-spacing="0.6">CROSS-SCALE METASTASIS EVIDENCE CHAIN</text>
     {[
-      ["Bulk RNA-seq", "TCGA-BRCA · 28 genes", 20],
-      ["Single-cell", "VEGFA+ epithelium", 72],
-      ["Spatial", "cell2location niche", 124],
+      ["1. Bulk (TCGA-BRCA)", "DESeq2 × Neuro-Immune × Matrisome → 28 genes", 28],
+      ["2. scRNA-seq Niche", "inferCNV · Ro/e 6.92 · 4× VEGF autocrine loop", 84],
+      ["3. Spatial (cell2location)", "VEGFA+ Epithelium ↔ CILP+ CAF co-localization", 140],
     ].map(([title, sub, y]) => (
       <g>
-        <rect x="18" y={Number(y)} width="150" height="34" rx="6" fill="#fff" stroke="#1a5fb4" />
-        <text x="93" y={Number(y) + 15} font-size="10" text-anchor="middle" fill="#1f2328" font-weight="600">{title}</text>
-        <text x="93" y={Number(y) + 27} font-size="8" text-anchor="middle" fill="#5b636e">{sub}</text>
+        <rect x="12" y={Number(y)} width="230" height="42" rx="6" fill="#fff" stroke="#1a5fb4" stroke-width="1.2" />
+        <text x="22" y={Number(y) + 17} font-size="9.5" font-weight="600" fill="#1f2328">{title}</text>
+        <text x="22" y={Number(y) + 32} font-size="8" fill="#5b636e">{sub}</text>
       </g>
     ))}
-    <line x1="93" y1="54" x2="93" y2="70" stroke="#1a5fb4" marker-end="url(#a3)"/><line x1="93" y1="106" x2="93" y2="122" stroke="#1a5fb4" marker-end="url(#a3)"/>
-    <rect x="182" y="58" width="68" height="62" rx="6" fill="#e8f0fb" stroke="#0f766e"/>
-    <text x="216" y="80" font-size="9" text-anchor="middle" fill="#1f2328" font-weight="600">LM index</text>
-    <text x="216" y="94" font-size="8" text-anchor="middle" fill="#5b636e">19 genes</text>
-    <text x="216" y="106" font-size="8" text-anchor="middle" fill="#5b636e">p = 1.6e-17</text>
+    <line x1="127" y1="70" x2="127" y2="82" stroke="#1a5fb4" stroke-width="1.2" marker-end="url(#arr-s)" />
+    <line x1="127" y1="126" x2="127" y2="138" stroke="#1a5fb4" stroke-width="1.2" marker-end="url(#arr-s)" />
+    <rect x="256" y="46" width="92" height="118" rx="6" fill="#e8f0fb" stroke="#0f766e" stroke-width="1.3" />
+    <text x="302" y="76" font-size="10" font-weight="700" text-anchor="middle" fill="#1f2328">LM Index</text>
+    <text x="302" y="94" font-size="8.5" text-anchor="middle" fill="#5b636e">19-gene LASSO</text>
+    <text x="302" y="114" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">p = 1.6e-17</text>
+    <text x="302" y="132" font-size="8.5" text-anchor="middle" fill="#5b636e">N0 vs N1+</text>
+    <text x="302" y="148" font-size="8.5" font-weight="600" text-anchor="middle" fill="#1a5fb4">OR = 16.88</text>
+    <rect x="12" y="194" width="336" height="24" rx="5" fill="#f6f8fa" stroke="#d0d7de" />
+    <text x="180" y="210" font-size="8.3" text-anchor="middle" fill="#5b636e">8-gene LASSO Cox prognostic score validated across 16 clinical phenotypes</text>
   </svg>
 )}

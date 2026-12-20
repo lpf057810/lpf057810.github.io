@@ -6,16 +6,28 @@ import { t } from "../i18n/ui";
 
 interface Props { project: Project; lang: Lang; compact?: boolean }
 const { project, lang, compact = false } = Astro.props;
+const labels = lang === "en"
+  ? { challenge: "Problem", design: "Design & Trade-offs", outcome: "Outcome" }
+  : { challenge: "核心痛点", design: "架构与设计", outcome: "实测结果" };
 ---
-<article class="project" id={project.slug}>
-  <div class="fig"><ProjectFigure kind={project.figure} /></div>
+<article class={`project ${compact ? "compact" : ""}`} id={project.slug}>
+  <div class="fig-wrap">
+    <div class="fig"><ProjectFigure kind={project.figure} /></div>
+    {!compact && <div class="fig-cap">{t(project.figureCaption, lang)}</div>}
+  </div>
   <div>
-    <h3>{t(project.title, lang)} <span class="muted small">· {project.period}</span></h3>
-    <p class="small" style="margin:4px 0 0">{t(project.summary, lang)}</p>
+    <div class="eyebrow">{t(project.eyebrow, lang)} · {project.period}</div>
+    <h3>{t(project.title, lang)}</h3>
+    <p class="small" style="margin:6px 0 0">{t(project.summary, lang)}</p>
     {!compact && (
-      <ul>
-        {project.points.map((p) => <li>{t(p, lang)}</li>)}
-      </ul>
+      <div class="case-study">
+        <p><strong>{labels.challenge}:</strong> {t(project.challenge, lang)}</p>
+        <p><strong>{labels.design}:</strong></p>
+        <ul>
+          {project.design.map((d) => <li>{t(d, lang)}</li>)}
+        </ul>
+        <p class="outcome"><strong>{labels.outcome}:</strong> {t(project.outcome, lang)}</p>
+      </div>
     )}
     <div class="tags">{project.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
   </div>
