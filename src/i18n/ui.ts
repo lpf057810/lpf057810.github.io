@@ -5,6 +5,7 @@ export const ui = {
     about: { en: "About", zh: "关于" },
     publications: { en: "Publications", zh: "论文" },
     projects: { en: "Projects", zh: "项目" },
+    writing: { en: "Notes", zh: "笔记" },
     cv: { en: "CV", zh: "简历" },
   },
   sections: {

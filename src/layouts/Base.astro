@@ -6,7 +6,7 @@ import { ui, t, path, altPath } from "../i18n/ui";
 
 interface Props {
   lang: Lang;
-  page: "" | "publications" | "projects" | "cv";
+  page: "" | "publications" | "projects" | "writing" | "cv";
   title?: string;
   description?: string;
 }
@@ -19,6 +19,7 @@ const items = [
   { key: "", label: ui.nav.about },
   { key: "publications", label: ui.nav.publications },
   { key: "projects", label: ui.nav.projects },
+  { key: "writing", label: ui.nav.writing },
   { key: "cv", label: ui.nav.cv },
 ] as const;
 const canonical = new URL(path(lang, page), Astro.site).toString();

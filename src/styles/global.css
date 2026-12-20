@@ -103,6 +103,13 @@ pre.bib.open { display: block; }
 .tag { font-size: .75rem; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 7px; color: var(--muted); }
 .note { background: var(--soft); border-left: 3px solid var(--accent); padding: 8px 14px; font-size: .9rem; color: var(--muted); border-radius: 0 var(--radius) var(--radius) 0; }
 
+/* technical writing */
+.essay { max-width: 720px; }
+.essay .eyebrow { font-size: .8rem; font-weight: 600; color: var(--accent); letter-spacing: .4px; margin-bottom: 6px; }
+.essay .lead { font-size: 1.05rem; color: var(--muted); margin: 14px 0 24px; }
+.essay h3 { margin: 22px 0 6px; font-size: 1.05rem; }
+.essay li { margin-bottom: 10px; }
+
 /* cv */
 .timeline-item { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
 .timeline-item:last-child { border-bottom: 0; }

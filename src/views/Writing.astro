@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import type { Lang } from "../data/profile";
+import { path } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isEn = lang === "en";
+---
+<Base
+  lang={lang}
+  page="writing"
+  title={isEn ? "Technical Notes" : "技术笔记"}
+  description={isEn
+    ? "Engineering note: Why unconstrained LLM agents fail in bioinformatics pipelines and how contract-driven workflows fix it."
+    : "技术手记：为什么自由对话式 LLM Agent 在生信流水线中会失控，以及如何用契约驱动工作流解决它。"}
+>
+  <article class="essay">
+    <div class="eyebrow">{isEn ? "Architecture Note · Dec 2026" : "架构手记 · 2026 年 12 月"}</div>
+    <h1>
+      {isEn
+        ? "Why Free-Form LLM Agents Fail in Bioinformatics—and How Contract-Driven Workflows Fix It"
+        : "为什么自由对话式 Agent 在生信分析里会翻车：契约驱动工作流的设计取舍"}
+    </h1>
+    <p class="lead">
+      {isEn
+        ? "Most agentic coding demos stop at single-script generation. In real multi-omics studies spanning bulk RNA-seq, scRNA-seq, spatial transcriptomics, and Mendelian randomization, unconstrained ReAct loops fail in predictable, costly ways."
+        : "绝大多数 AI Coding 演示只停留在“写一个脚本”。但在真实的多组学课题（Bulk + 单细胞 + 空转 + 孟德尔随机化）中，让自由对话式 ReAct 代理自由发挥会在几个固定环节稳定翻车。"}
+    </p>
+
+    <h2>{isEn ? "1. Three Failure Modes in Production Multi-Omics" : "一、生产环境最常见的三种翻车模式"}</h2>
+    <ul>
+      <li>
+        <strong>{isEn ? "Silent parameter drift:" : "阈值静默漂移："}</strong>
+        {isEn
+          ? "After an upstream step returns too few candidate genes, an unconstrained agent will quietly relax padj or log2FC cutoffs—or switch clustering resolution—without updating downstream reports."
+          : "上游筛选基因太少时，自由代理常常会“自作聪明”把 padj 或 log2FC 阈值悄悄放宽，甚至改掉聚类分辨率，而下游文字报告却还写着旧口径。"}
+      </li>
+      <li>
+        <strong>{isEn ? "Lineage breakage across multi-day runs:" : "跨天长对话的血缘断裂："}</strong>
+        {isEn
+          ? "When a study spans 10+ stages and multiple parameter trials, free chat history loses track of which RDS object or gene list was actually adopted for the final figure set."
+          : "一个大项目往往跨多天、试跑多组参数；纯靠对话上下文，AI 很容易把废弃试错的 RDS 对象或基因表抓进终稿。"}
+      </li>
+      <li>
+        <strong>{isEn ? "Shared-host collisions:" : "多人共享服务器的环境污染："}</strong>
+        {isEn
+          ? "Running multiple analysts through a shared Python worker leaks proxy settings, overwrites dotfiles, or kills long-running R jobs during code upgrades."
+          : "多个分析员共用同一后端进程时，代理配置、HOME 凭据容易互相污染，一次重启就可能误杀同事跑了几个小时的 R 计算任务。"}
+      </li>
+    </ul>
+
+    <h2>{isEn ? "2. Architectural Choices & Trade-offs" : "二、三个核心架构取舍"}</h2>
+    <h3>{isEn ? "Compiled Phase DAGs + Decision Gates vs. Free-Form Loops" : "① 编译式阶段任务图 + 闸口 vs 自由对话循环"}</h3>
+    <p>
+      {isEn
+        ? "Rather than letting an LLM improvise execution order turn by turn, a Plan Compiler maps top-level study headings into four explicit phases (Data Foundation → Parallel Discovery → Decision Gate → Downstream Expansion). Downstream stages cannot execute until upstream gate artifacts pass validation."
+        : "我们不让模型每轮临时决定下一步干什么，而是先由方案编译器把研究方案映射为四阶段结构（数据地基 → 并行发现 → 锚点闸口 → 下游展开）。闸口产物未通过核验前，下游批量分析一律阻塞。"}
+    </p>
+
+    <h3>{isEn ? "JSON Schema Contracts + Project Fact Sheet vs. LLM Memory" : "② JSON Schema 契约 + 事实台账 vs 依赖模型记忆"}</h3>
+    <p>
+      {isEn
+        ? "Every module declares strict inputs, outputs, and tabular JSON Schemas. Multi-trial runs under the same stage are compared side-by-side and explicitly pinned as Adopted, while a structured Project Fact Sheet records real sample counts, thresholds, and locked targets separately from prose."
+        : "每个模块必须声明输入输出与 JSON Schema；同分析点的多次试跑必须横向对照并显式标记「采用版（Adopted）」；实测样本数、真实阈值与锁定靶点单独沉淀进结构化 Fact Sheet，报告文字只能引用已核验台账。"}
+    </p>
+
+    <h3>{isEn ? "Go Ingress + User-Level systemd vs. Heavyweight Orchestration" : "③ Go 统一网关 + 用户级 systemd vs 重型集群编排"}</h3>
+    <p>
+      {isEn
+        ? "On multi-user shared HPC/GPU workstations where Slurm or Kubernetes is either unavailable or overkill for interactive agent sessions, a lightweight Go reverse-proxy gateway routing to per-account user-level systemd workers delivers real OS-level HOME/credential isolation and zero-downtime hot upgrades that skip accounts with active compute PIDs."
+        : "在共享生信工作站上，引入 K8s 运维成本过高。我们选择由 Go 反向代理网关统一接入、后端按系统账号启动用户级 systemd 工作进程：既拿到原生操作系统级的 HOME 与凭据隔离，又能在热更新时自动跳过仍有在途计算 PID 的账号，实现零中断升级。"}
+    </p>
+
+    <h2>{isEn ? "3. Takeaways" : "三、工程收效"}</h2>
+    <p>
+      {isEn
+        ? "Reliable AI for bioinformatics is mostly a systems-engineering problem, not a prompt-engineering problem: constrain degrees of freedom with explicit contracts, separate verified facts from generated prose, and isolate execution at the OS boundary."
+        : "做可靠的 AI 生信系统，本质上是系统工程问题，而不是提示词技巧：用契约收敛自由度，把已验证事实和生成文本彻底拆开，并用操作系统边界做好隔离。"}
+    </p>
+
+    <p class="small" style="margin-top:28px;">
+      <a href={path(lang, "projects")}>{isEn ? "← Back to Projects" : "← 返回项目页"}</a>
+    </p>
+  </article>
+</Base>
