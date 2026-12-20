@@ -1,0 +1,22 @@
+---
+import type { Lang } from "../data/profile";
+import type { Project } from "../data/projects";
+import ProjectFigure from "./ProjectFigure.astro";
+import { t } from "../i18n/ui";
+
+interface Props { project: Project; lang: Lang; compact?: boolean }
+const { project, lang, compact = false } = Astro.props;
+---
+<article class="project" id={project.slug}>
+  <div class="fig"><ProjectFigure kind={project.figure} /></div>
+  <div>
+    <h3>{t(project.title, lang)} <span class="muted small">· {project.period}</span></h3>
+    <p class="small" style="margin:4px 0 0">{t(project.summary, lang)}</p>
+    {!compact && (
+      <ul>
+        {project.points.map((p) => <li>{t(p, lang)}</li>)}
+      </ul>
+    )}
+    <div class="tags">{project.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+  </div>
+</article>

@@ -1,0 +1,63 @@
+---
+import "../styles/global.css";
+import type { Lang } from "../data/profile";
+import { profile } from "../data/profile";
+import { ui, t, path, altPath } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  page: "" | "publications" | "projects" | "cv";
+  title?: string;
+  description?: string;
+}
+const { lang, page, title, description } = Astro.props;
+const fullTitle = title ? `${title} · ${t(profile.name, lang)}` : `${t(profile.name, lang)} · ${t(profile.role, lang)}`;
+const desc = description ?? (lang === "en"
+  ? "Pengfei Lou — bioinformatics engineer (Emory Biostatistics M.S.) working on multi-omics analysis, interpretable clinical ML, and reproducible AI-assisted analysis platforms."
+  : "楼鹏飞——生物信息工程师（埃默里大学生物统计硕士），关注多组学分析、可解释临床机器学习与可复现的 AI 辅助分析平台。");
+const items = [
+  { key: "", label: ui.nav.about },
+  { key: "publications", label: ui.nav.publications },
+  { key: "projects", label: ui.nav.projects },
+  { key: "cv", label: ui.nav.cv },
+] as const;
+const canonical = new URL(path(lang, page), Astro.site).toString();
+---
+<!doctype html>
+<html lang={lang === "zh" ? "zh-CN" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(path("en", page), Astro.site).toString()} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(path("zh", page), Astro.site).toString()} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={new URL(profile.photo, Astro.site).toString()} />
+    <meta property="og:type" content="profile" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={path(lang)}>{t(profile.name, lang)}</a>
+        <nav aria-label="Main">
+          {items.map((item) => (
+            <a href={path(lang, item.key)} class={page === item.key ? "active" : ""}>{t(item.label, lang)}</a>
+          ))}
+          <a class="lang" href={altPath(lang, page)} hreflang={lang === "en" ? "zh-CN" : "en"}>{t(ui.labels.langSwitch, lang)}</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        © {new Date().getFullYear()} {t(profile.name, lang)} · <a href={`mailto:${profile.email}`}>{profile.email}</a> · <a href={profile.github}>GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
