@@ -11,28 +11,28 @@ export type Project = {
   design: T[];
   outcome: T;
   figureCaption: T;
-  figure: "platform" | "modules" | "clinical" | "spatial";
+  figure: "platform" | "workbench" | "modules" | "clinical" | "spatial";
 };
 
 export const projects: Project[] = [
   {
     slug: "ai-platform",
-    eyebrow: { en: "Systems Architecture · Multi-Agent Workflow", zh: "系统架构 · 多智能体编排" },
-    title: { en: "AI-Native Multi-Tenant Bioinformatics Execution Platform", zh: "AI 原生多租户生信分析执行平台" },
+    eyebrow: { en: "Systems Architecture · Multi-User Pipeline", zh: "系统架构 · 多用户无人工厂流水线" },
+    title: { en: "AI-Native Multi-Tenant Bioinformatics Execution Platform", zh: "AI 无人工厂多用户科研分析流水线" },
     period: "2026",
     tags: ["Python", "Go", "TypeScript", "JSON Schema", "Multi-Agent", "systemd"],
     summary: {
-      en: "Production multi-user platform compiling free-text study plans into contract-checked DAG pipelines, isolating concurrent runs at the OS level and preventing LLM parameter drift.",
-      zh: "面向多组学并发交付的生产级平台：将自然语言分析方案编译为受 JSON Schema 契约约束的任务图，在操作系统层面隔离多用户运行，从机制上阻断模型参数漂移。",
+      en: "Production multi-user pipeline platform compiling free-text study plans into contract-checked DAGs, isolating concurrent runs at the OS level, and driving 179 modules from raw data to final DOCX/HTML reports.",
+      zh: "生产级多用户并发科研分析平台：将自然语言研究方案编译为受契约约束的任务图，在操作系统层面隔离多用户作业，自动调度 179 个模块完成从原始数据到 DOCX/HTML 终稿的端到端交付。",
     },
     challenge: {
-      en: "Unconstrained LLM coding agents frequently break multi-omics pipelines via silent parameter drift, cross-user credential leakage, or destructive restarts of long-running R/Python jobs.",
-      zh: "传统自由发挥式 AI 代理在多组学长流程中极易出现阈值悄悄漂移、多用户凭据串号，或发版重启误杀在途长耗时作业等生产事故。",
+      en: "Unconstrained LLM agents routinely break multi-omics runs via silent threshold drift, cross-user credential leakage, or destructive restarts of long-running R/Python jobs.",
+      zh: "自由发挥式 AI 代理在长周期多组学流水线中极易产生阈值悄悄漂移、多账号凭据串号，或发版重启误杀在途计算作业等生产事故。",
     },
     design: [
       {
-        en: "Go reverse-proxy ingress + per-account isolated worker processes (separate HOME, credentials, and failover proxy) for 5+ concurrent production users.",
-        zh: "Go 统一反向代理网关 + 按系统账号隔离的独立后端进程（独立 HOME、凭据与容灾代理），稳定承载 5+ 生产账号并发。",
+        en: "Go reverse-proxy ingress + per-account isolated worker processes (separate HOME, credentials, and failover proxy) supporting 5+ concurrent production researchers.",
+        zh: "Go 统一反向代理网关 + 按系统账号隔离的独立后端工作进程（独立 HOME、凭据与容灾代理），稳定承载 5+ 生产账号并发运行。",
       },
       {
         en: "Plan compiler enforcing 4-phase milestones, Decision Gates, Adopted-Run side-by-side comparison, and an auditable Project Fact Sheet.",
@@ -40,50 +40,88 @@ export const projects: Project[] = [
       },
       {
         en: "49 JSON Schema artifact contracts, Cython-compiled immutable releases, and 119/119 automated regression tests protecting active jobs during hot upgrades.",
-        zh: "49 项 JSON Schema 产物契约、Cython 编译不可变发布链与 119/119 全绿回归测试，支持在途作业零中断热切换。",
+        zh: "49 项 JSON Schema 产物契约、Cython 编译不可变发布链与 119/119 全绿回归测试，保障在途长耗时作业零中断热切换。",
       },
     ],
     outcome: {
       en: "Schedules 179 registered analysis modules across bulk, scRNA-seq, 43 spatial, MR, ML, and docking workflows with zero cross-account incidents across 5 consecutive production releases.",
-      zh: "统一调度 179 个登记分析模块（Bulk / 单细胞 / 43 个空转 / MR / ML / 对接），连续 5 次线上发布保持零跨账号串扰与零中断。",
+      zh: "统一调度 179 个登记模块，连续 5 次线上发布保持零跨账号串扰与零中断，支撑多个多组学大项目并行推进。",
     },
     figureCaption: {
-      en: "End-to-end control plane: plan compilation, OS-isolated execution, and schema-verified reporting.",
-      zh: "控制面架构：方案编译、账号级 OS 隔离执行与契约校验报告交付。",
+      en: "Multi-tenant control plane: plan compilation, OS-isolated execution, and schema-verified reporting.",
+      zh: "多用户控制面架构：方案编译、账号级 OS 隔离执行与契约校验报告交付。",
     },
     figure: "platform",
   },
   {
-    slug: "module-library",
-    eyebrow: { en: "Reproducible Engineering · Open-Source Standards", zh: "可复现工程 · 标准化模块体系" },
-    title: { en: "Industrialized Multi-Omics Analysis Module Suite", zh: "工业化多组学分析模块体系（29 模块）" },
-    period: "2025 – 2026",
-    tags: ["R", "Python", "Snakemake", "conda-lock", "CI/CD", "SurvML"],
+    slug: "developer-workbenches",
+    eyebrow: { en: "Developer Tooling · Engineering Suite", zh: "工程工具矩阵 · 模块工坊与个人工作台" },
+    title: { en: "Module Studio & Personal Research Workbench", zh: "模块小工坊与个人科研工作台" },
+    period: "2026",
+    tags: ["FastAPI", "React", "TypeScript", "Vite", "Go", "systemd"],
     summary: {
-      en: "29 self-developed analysis modules (plus 2 R packages) refactored to a four-layer industrial standard: zero hardcoded paths, locked conda/R environments, bundled demo data, and automated CI.",
-      zh: "将 29 个自研分析模块与 2 个自研 R 包按四层工业标准重构：零主机硬编码路径、锁定环境可一键重建、内置公开示例数据与自动化回归测试。",
+      en: "Dedicated companion web applications built on top of the platform architecture: Module Studio for standardized bioinfo module QA/testing, Personal Workbench for daily planning & open-source radar, and Portable Suite for cross-server migration.",
+      zh: "围绕生信研发与科研日常打造的配套工程工作台：模块小工坊（Module Studio）负责模块契约体检与沙盒试跑，个人工作台（Personal Workbench）负责任务规划与 GitHub 开源雷达，配合 Go 迁移套件实现跨服解耦。",
     },
     challenge: {
-      en: "Ad-hoc bioinformatics scripts routinely fail across servers due to hardcoded absolute paths, unpinned Bioconductor/CRAN drift, and missing contract checks.",
-      zh: "传统生信脚本换台服务器即报错，根因在于写死主机路径、R/Python 依赖版本漂移以及缺少输入输出契约校验。",
+      en: "Developing and maintaining dozens of heterogeneous R/Python bioinformatics modules across multi-user Linux servers requires safe isolated sandboxes, live AI execution visibility, and reproducible deployment.",
+      zh: "在多人共用 Linux 服务器上维护几十个异构 R/Python 生信模块，需要隔离的试跑沙盒、实时 AI 状态可视化，以及不绑定宿主机环境的可迁移部署能力。",
     },
     design: [
       {
-        en: "Unified CLI lifecycle (`init / calculate / plot / report / full`) with JSON Schema artifact contracts, input/env SHA-256 fingerprinting, and atomic output publishing.",
-        zh: "统一入口生命周期（init / calculate / plot / report / full），结合产物 JSON Schema、输入/环境指纹与原子发布。",
+        en: "Module Studio: per-user isolated backend & local failover proxy, live AI state tracking with pending-approval pinning, custom status palette, and direct deployment handoff.",
+        zh: "模块小工坊：为不同开发者提供独立系统用户后端与本地容灾代理，支持 AI 实时状态追踪、待审批置顶与自定义模块状态配色。",
       },
       {
-        en: "Explicit conda-lock (455 base packages) + pinned R/PyPI overlay manifests (`build_<module>_env.sh`) enabling single-command environment reconstruction on clean Linux hosts.",
-        zh: "基于 conda explicit lock（455 个底座包）+ 固定版本 overlay 清单，支持在任意干净 Linux 主机一条命令重建运行环境。",
+        en: "Personal Workbench: high-density Vite/React workspace integrating daily planning, notes, and an automated GitHub open-source intelligence radar.",
+        zh: "个人工作台：高密度 Vite/React 极客工作台，集成日常科研规划、笔记沉淀与自动化的 GitHub 生信/AI 开源新项目日报。",
       },
       {
-        en: "Includes `SurvML` (117 survival ML combinations) and `MOVICS` (10-algorithm multi-omics consensus clustering, verified end-to-end on public TCGA-BRCA demo data).",
-        zh: "涵盖自研生存 ML 框架 `SurvML`（117 种算法组合）及多组学共识聚类 `MOVICS`（已在公开 TCGA-BRCA 示例数据跑通端到端验收）。",
+        en: "Portable Suite: standalone Go reverse-proxy gateway and systemd bootstrap kit decoupling all three web apps from host-specific ingress.",
+        zh: "跨服迁移套件：独立 Go 反向代理网关与一键部署脚本，将三大 Web 应用从特定宿主机环境彻底解耦。",
       },
     ],
     outcome: {
-      en: "MOVICS pilot passed 9/9 static checks + full calculate/plot/report end-to-end acceptance in 6m50s on public TCGA-BRCA data (50 samples, 4 omics views).",
-      zh: "试点模块 MOVICS 通过 9/9 静态检查与完整端到端验收（公开 TCGA-BRCA 50 样本 4 组学全流程 6 分 50 秒出图出报告）。",
+      en: "Deployed stably on dual production hosts (iyun253 & iyun39) under user-level systemd lingering with strict per-user credential isolation.",
+      zh: "在两台生产服务器（iyun253 与 iyun39）稳定运行于用户级 systemd，实现多用户完全隔离与可独立迁移。",
+    },
+    figureCaption: {
+      en: "Three-app suite connected via a unified Go ingress gateway and per-user isolated workers.",
+      zh: "三大工作台与统一 Go 入口网关、单账号隔离后端协同架构。",
+    },
+    figure: "workbench",
+  },
+  {
+    slug: "module-and-project-portfolio",
+    eyebrow: { en: "Multi-Omics Delivery · 27 Projects & 29 Modules", zh: "多组学交付矩阵 · 27 个项目与 29 个模块" },
+    title: { en: "Industrialized Module Suite & Cross-Disease Project Scope", zh: "29 个标准化模块与在跑/已交付项目涵盖范围" },
+    period: "2025 – 2026",
+    tags: ["scRNA-seq", "Spatial", "MR", "SurvML", "conda-lock", "CI/CD"],
+    summary: {
+      en: "29 self-developed modules (plus 2 R packages) powering 27 real-world research projects (10 active + 17 delivered) spanning multi-omics oncology, autoimmune/inflammatory diseases, neuro-metabolic disorders, and drug-mechanism discovery.",
+      zh: "29 个自研模块（及 2 个自研 R 包）支撑 27 个真实科研项目（10 个在跑 + 17 个已交付），覆盖肿瘤免疫、自免炎症、神经代谢、纤维化与药物机制等多类疾病。",
+    },
+    challenge: {
+      en: "Scaling multi-omics delivery across diverse diseases while guaranteeing cross-server reproducibility, strict schema contracts, and zero client-data leakage.",
+      zh: "在跨疾病、多组学高并发交付的同时，既要保证不同服务器间的环境可复现与契约一致性，又要严格隔离客户项目数据。",
+    },
+    design: [
+      {
+        en: "Project scope across 27 pipelines: Bulk & immune microenvironment (21 projects), scRNA/snRNA & virtual knockout (17), clinical/omics ML (17), network pharmacology & docking (12), and Mendelian Randomization / colocalization (4).",
+        zh: "27 个项目实测涵盖谱系：Bulk 转录组与免疫微环境（21 项）、单细胞/单核与虚拟敲除（17 项）、临床与组学机器学习（17 项）、网络药理与分子对接（12 项）、孟德尔随机化与共定位（4 项）。",
+      },
+      {
+        en: "Disease coverage (anonymized): GI tumors & IBD/biologic-treatment cohorts (ESCA, UC, Crohn's comorbidity), breast/gastric metastasis microenvironments, fibrosis, and cardio-metabolic conditions.",
+        zh: "覆盖疾病方向（已脱敏）：消化道肿瘤与肠炎/生物制剂治疗队列（食管癌、溃疡性结肠炎、克罗恩病共病）、乳腺/胃癌转移微环境、器官纤维化与心脑血管代谢疾病。",
+      },
+      {
+        en: "Four-layer module standard: zero hardcoded paths, conda explicit lock (455 base packages) + pinned overlays, JSON Schema contracts, and bundled public TCGA-BRCA demo verification (MOVICS v1.1.0, SurvML 117 combinations).",
+        zh: "四层模块标准：零写死路径、455 个 conda 底座锁 + 固定版本清单、JSON Schema 契约与公开 TCGA-BRCA 示例端到端验收（MOVICS v1.1.0 6 分 50 秒跑通）。",
+      },
+    ],
+    outcome: {
+      en: "27 multi-omics projects orchestrated reproducibly; MOVICS pilot passed 9/9 static checks + full calculate/plot/report end-to-end acceptance on public TCGA-BRCA data.",
+      zh: "稳定支撑 27 个多组学项目交付；试点模块 MOVICS 已通过 9/9 静态检查与公开 TCGA-BRCA 全流程端到端出图出报告验收。",
     },
     figureCaption: {
       en: "Actual output from MOVICS v1.1.0 end-to-end run on public TCGA-BRCA demo data (consensus matrix & KM survival).",
@@ -93,13 +131,13 @@ export const projects: Project[] = [
   },
   {
     slug: "clinical-ml-rwe",
-    eyebrow: { en: "Biostatistics · Clinical ML & RWE", zh: "生物统计 · 临床机器学习与 RWE" },
-    title: { en: "Interpretable Clinical Risk Modeling & Real-World Evidence", zh: "可解释临床风险建模与真实世界研究" },
+    eyebrow: { en: "Biostatistics · Clinical ML & RWE", zh: "生物统计 · 真实世界研究与临床机器学习" },
+    title: { en: "Interpretable Clinical Risk Modeling & Real-World Evidence", zh: "真实世界临床风险建模与可解释评估（Emory & Viatris）" },
     period: "2023 – 2026",
     tags: ["EHR", "RWS", "ICH-GCP", "XGBoost", "SHAP", "DCA"],
     summary: {
       en: "Large-scale clinical cohort risk stratification across surgical outcomes, national mental-health surveys, and cardiovascular lipid-lowering real-world cohorts.",
-      zh: "面向外科术后并发症、国家级心理健康调查与心血管降脂队列的大样本临床风险预测与决策效用评估。",
+      zh: "面向外科术后并发症、国家级心理健康调查与心血管降脂真实世界队列的大样本临床风险预测与决策效用评估。",
     },
     challenge: {
       en: "Clinical outcomes such as postoperative failure-to-rescue are severely class-imbalanced, where standard AUROC masks false-positive burden and black-box models lack clinician trust.",
@@ -176,7 +214,7 @@ export const experience: { role: T; org: T; period: string; points: T[] }[] = [
     period: "2026.02 – Present",
     points: [
       { en: "Delivered 25+ research projects across MR, single-cell/spatial, multi-omics ML and network pharmacology", zh: "交付 25+ 个科研项目，覆盖 MR、单细胞/空转、多组学机器学习与网络药理学" },
-      { en: "Designed the multi-tenant AI execution platform, 29-module suite, and hybrid-retrieval code knowledge engine", zh: "设计上述多租户 AI 执行平台、29 模块体系与混合检索代码知识引擎" },
+      { en: "Designed the multi-tenant AI execution platform, Module Studio, Personal Workbench, and 29-module suite", zh: "设计多租户 AI 无人工厂平台、模块小工坊、个人工作台与 29 模块体系" },
     ],
   },
   {
@@ -205,7 +243,7 @@ export const experience: { role: T; org: T; period: string; points: T[] }[] = [
 export const skills: { area: T; items: string }[] = [
   { area: { en: "Statistics & clinical data", zh: "统计与临床数据" }, items: "Survival analysis · causal inference (MR, colocalization) · interpretable ML (XGBoost, RF, SHAP, DCA) · EHR / RWS · ICH-GCP" },
   { area: { en: "Omics", zh: "组学" }, items: "Seurat · Harmony · Scanpy · inferCNV · Monocle3 · CellChat · SCENIC · cell2location · DESeq2 · limma · TwoSampleMR" },
-  { area: { en: "Engineering", zh: "工程" }, items: "Python (FastAPI, PyTorch, scikit-learn) · R · Go · TypeScript/React · Snakemake · conda · Docker · Linux · Git/CI" },
-  { area: { en: "AI systems", zh: "AI 系统" }, items: "Multi-agent orchestration · JSON Schema contracts · hybrid RAG (bge-m3, BM25)" },
+  { area: { en: "Engineering", zh: "工程" }, items: "Python (FastAPI, PyTorch, scikit-learn) · R · Go · TypeScript/React/Vite · Snakemake · conda · Docker · Linux · Git/CI" },
+  { area: { en: "AI systems", zh: "AI 系统" }, items: "Multi-agent orchestration · JSON Schema contracts · isolated multi-user sandboxes" },
   { area: { en: "Languages", zh: "语言" }, items: "English (working proficiency; U.S. graduate training) · Mandarin (native)" },
 ];
